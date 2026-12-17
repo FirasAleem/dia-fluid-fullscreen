@@ -5,6 +5,12 @@
 # that must not land on the video) PLAY=none. The click-to-play check runs only on the bench page. STOCK=1: tweak off.
 set -uo pipefail
 cd "${0:A:h}/.."
+# Never play sound: a Mac that plays audio takes the user's AirPods from their other devices. Every clip must be
+# silent (bench/media/make-media.sh), and no YouTube (a watch page can't be muted from outside).
+for f in bench/media/out/*.mp4; do
+  [[ -n $(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f") ]] && { echo "refusing: $f has an audio track; rebuild it with bench/media/make-media.sh"; exit 1; }
+done
+[[ ${PAGE:-} == *yt.html* || ${PAGE:-} == *youtube* ]] && { echo "refusing: YouTube plays sound"; exit 1; }
 # the bench page over http (a file:// page's video counts as cross-origin, so canvas reads are refused)
 curl -s -o /dev/null http://127.0.0.1:8765/page/index.html || (cd bench && nohup python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 0.5
 TAG=$1 RUNS=${2:-5}

@@ -59,7 +59,10 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
 4. **Every case.** External displays (other scale and refresh), Stage Manager, split view, several windows and
    Spaces, Peek windows, element fullscreen (`g` on the bench page), Vimeo and other cross-origin embeds (no held
    frame: try the early pane size when the iframe fills the viewport), DRM players (behaviour only, never capture),
-   HDR video through the mirror, Picture in Picture, and audio gaps (fscap records them; report them).
+   HDR video through the mirror, Picture in Picture.
+   - The tests never play sound (it takes the AirPods from the user's other devices): silent clips, a muted page,
+     and `dia-round.sh`/`stress.sh` refuse a clip with audio or YouTube. YouTube rounds need a way that plays no
+     sound at all (a muted embed, or Dia started with audio output off) before they run again.
 5. **Reduce Motion.** Today it gets Dia's stock transition, flashes included. A short crossfade has no motion and no
    flash.
 6. **Release.**

@@ -1,5 +1,6 @@
 #!/bin/zsh
 # Builds the benchmark clips into bench/media/out/. Re-run to regenerate; outputs are git-ignored.
+# The clips are silent (no audio track): a Mac that plays sound takes the user's AirPods from their other devices.
 set -euo pipefail
 cd "${0:A:h}"
 mkdir -p out
@@ -10,8 +11,7 @@ make_clip() { # name w h fps
   [[ -f out/$name.mp4 ]] && return
   ./out/gen $w $h $fps $SECS |
     ffmpeg -hide_banner -loglevel error -y -f rawvideo -pix_fmt bgra -s ${w}x$h -r $fps -i - \
-      -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=$SECS" \
-      -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -g $fps -c:a aac -b:a 128k -shortest \
+      -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -g $fps -an \
       -movflags +faststart out/$name.mp4
   echo "built $name"
 }

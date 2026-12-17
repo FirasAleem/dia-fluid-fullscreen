@@ -4,6 +4,11 @@
 # fullscreen or invisible, and leftover overlay windows. Dia must be showing bench/page and be frontmost.
 set -uo pipefail
 cd "${0:A:h}/.."
+# Never play sound: a Mac that plays audio takes the user's AirPods from their other devices. Every clip must be
+# silent (bench/media/make-media.sh), and no YouTube (a watch page can't be muted from outside).
+for f in bench/media/out/*.mp4; do
+  [[ -n $(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f") ]] && { echo "refusing: $f has an audio track; rebuild it with bench/media/make-media.sh"; exit 1; }
+done
 export FSCAP_APP=company.thebrowser.dia FSCAP_TITLE="bench "   # input only while the bench tab is the focused one
 N=${1:-100}
 crashes_before=$(ls ~/Library/Logs/DiagnosticReports/Dia-*.ips 2>/dev/null | wc -l)

@@ -9,7 +9,7 @@ All numbers on this page were measured on this Mac with the tools in `bench/`. N
   suffix and are not mixed in.)
 - Dia 1.61.0 (93049) + DiaTweaks 8952ec7 (Edge-to-Edge, Hide Toolbar and others on, as in daily use),
   Arc 1.177.0, Safari 27.3, Chrome 159.0.8154.59, QuickTime Player, IINA 1.5.2. Arc and Dia: Chromium 159.0.8154.59.
-- Clip: `bench/media/out/landscape-60.mp4`, 1920×1080, 60 fps, H.264, 440 Hz sine audio. Each frame carries a
+- Clip: `bench/media/out/landscape-60.mp4`, 1920×1080, 60 fps, H.264, silent since 2026-12-17 (earlier rounds had a 440 Hz tone). Each frame carries a
   magenta border (geometry), a 16-bit barcode of the frame number (continuity), a frame counter, a timestamp, a
   sweeping bar and a rotating hand (motion), and corner checkerboards.
 - Browsers show `bench/page/index.html` (file:// except Safari, which needs `http://127.0.0.1`); window placed at a
@@ -22,7 +22,7 @@ All numbers on this page were measured on this Mac with the tools in `bench/`. N
 one display update, stamped with its display time. Each frame is analysed in place: the clip's rectangle (magenta
 border; height derived from the aspect ratio because player controls cover the bottom edge), the decoded frame
 number, the screen-centre colour, and the fraction of pixels that changed. System audio is captured and RMS-gated in
-5 ms windows. `bench/analyze.py` turns a capture into, per transition:
+5 ms windows (nothing to measure with the silent clips). `bench/analyze.py` turns a capture into, per transition:
 
 | Metric | Meaning |
 |---|---|

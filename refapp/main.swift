@@ -452,6 +452,7 @@ final class App: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
         let player = AVPlayer(url: URL(fileURLWithPath: clipPath))
         player.actionAtItemEnd = .none
+        player.isMuted = true   // never play sound: it takes the user's AirPods from their other devices
         NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: nil, queue: .main) { _ in player.seek(to: .zero) }
         let page = PageView(player: player)
         let window = NSWindow(contentRect: NSRect(x: 160, y: 140, width: 1400, height: 860),
