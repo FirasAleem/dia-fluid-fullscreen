@@ -52,7 +52,8 @@ def hidden(paths):
     rows = {}
     for line in out.splitlines()[1:]:
         f = line.split('\t')
-        rows[(f[0], f[1])] = int(f[6])
+        if f[6] != '-':  # '-': analyze.py found no clip in that transition
+            rows[(f[0], f[1])] = int(f[6])
     return rows
 
 

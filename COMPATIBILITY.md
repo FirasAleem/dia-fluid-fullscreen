@@ -3,7 +3,7 @@
 | | Status |
 |---|---|
 | Dia 1.62.0 (93607), DiaTweaks 1.2.4 (8952ec7, local tweak ABI 2) | Tested (0.5) |
-| Dia 1.62.1 (93741), DiaTweaks 1.2.6 | Not tested yet |
+| Dia 1.62.1 (93741), DiaTweaks 1.2.6 + JaceThings/DiaTweaks#735 (7108fea) | Tested (0.5 split build), bench page with Keep Full Screen Preview on: 10/10 clean each way, 0 grey/black frames. Stress: 72 transitions clean. Bench page, local file and direct link with it off: rerun pending |
 | Dia 1.61.0 (93049) | Tested (0.3–0.4) |
 | Other Dia versions | Runtime-checked: needs `_TtC6Window14PlatformWindow`, `_TtC6Window24PlatformWindowController` (without its own custom fullscreen animation), `WebContentsPaneHostView`, `PaneHostCompositorOverlayView`, `_TtC3ADK18WebContentChromium` with the enter/exit fullscreen request selectors, and `CALayerHost`. Missing → marked unavailable, stock behaviour, reason in Console. |
 | macOS 27.3 (26C62), Apple Silicon | Tested |

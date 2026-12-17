@@ -73,6 +73,26 @@ Caveats, stated rather than hidden:
 Generated table: `results/summary-26C62.md`; per-run CSV for the Dia comparison: `results/dia-A.csv`; raw captures:
 `results/raw/*.json` (this repository keeps the 0.5 rounds' captures).
 
+### Dia 1.62.1 with DiaTweaks 1.2.6 (2026-12-17)
+
+Dia 1.62.1 (93741), DiaTweaks 1.2.6 plus JaceThings/DiaTweaks#735 built from source (7108fea), the split 0.5 build,
+silent clips. Same method and gap definition as the 0.5 section below.
+
+| Round | | Grey/black frames | Gap |
+|---|---|---|---|
+| Fluid Fullscreen, Keep Full Screen Preview on (`s21kfp`, 10 runs) | enter | **0** | 67–75 ms |
+| | exit | **0** | 83–125 ms |
+| Stock Dia 1.62.1, bench page (`stock21`, 10) | enter | 11–14 | 150–183 ms |
+| | exit | 67–70 | 558–708 ms |
+| Stock Dia 1.62.1, local file (`stock21file`, 3 playing) | enter | 6–9 | 133–150 ms |
+| | exit | 68–70 | 550–567 ms |
+
+Stock Dia 1.62.1 behaves like 1.62.0: the grey and black frames are still there. Stress: 72 enter/exit
+transitions through the tweak with no crash, watchdog or leftover window, then input stopped when Google Chrome came
+to the front. The first bench page, local file and direct link rounds ran with Dia's window already in macOS fullscreen
+(Dia reopened it that way after the run before was stopped mid-transition), so a page's fullscreen was no Space change
+and the tweak stepped aside: discarded, rerun pending.
+
 ### Fluid Fullscreen 0.5 and stock Dia 1.62 (2026-12-16/17)
 
 Dia 1.62.0 (93607), macOS 27.3, built-in display at 120 Hz unless noted. Rounds: `bench/dia-round.sh <label> <runs>`
