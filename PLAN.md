@@ -6,7 +6,8 @@ Smooth, live native fullscreen enter/exit for HTML video in Dia, shipped as the 
 
 ## Environment
 MacBookPro18,2 (M1 Max), built-in XDR 120 Hz, 1728×1117 pt. macOS 27.3 (26C62) since 2026-12-15 07:00 (27.2.1 before).
-Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.177.0; Chromium 159.0.8154.59 in both.
+Dia 1.62.1 (93741) since 2026-12-17 (1.62.0 from 2026-12-16, 1.61.0 before) + DiaTweaks 1.2.6 with
+JaceThings/DiaTweaks#735, built from source (7108fea; 8952ec7 before); Arc 1.177.0; Chromium 159.0.8154.59 in both.
 
 ## Status (2026-12-17)
 - [x] Tooling: clips, page, fscap, analyze, drops, batch, stress, FluidRef, probe, hz (60 Hz), anypage (any page)
@@ -15,6 +16,10 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
 - [x] 0.5: held frame + final pane size early + uncover on the page's layout report. Dia 1.62, final build: 0 grey/black
       frames on bench page, local file, video URL and YouTube; exit gap 533–667 ms (stock) → 25–117 ms. 60 Hz and
       100-cycle stress clean (build before the last three timing changes). BENCHMARKS.md.
+- [x] Split build (stage files, `.classes`, `.verify`) installed in Dia. Dia 1.62.1 + DiaTweaks 1.2.6: 0 grey/black
+      frames on bench page, local file and direct link, with Keep Full Screen Preview off and on; 72-transition stress
+      clean. Same gaps as 0.5. BENCHMARKS.md.
+- [x] Public: `FirasAleem/dia-fluid-fullscreen`, page at https://firasaleem.github.io/dia-fluid-fullscreen/.
 - [x] Bug report sent to The Browser Company 2026-12-15 (`reports/dia-fullscreen-report.md`, UPSTREAM.md).
 - [ ] Not validated: Vimeo (low priority), link-preview windows, external displays, split view, multiple
       windows/Spaces, DRM, HDR, 24/30/120 fps and portrait clips.
@@ -32,7 +37,7 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
 | First motion after Dia receives the key | ~15 ms | one display frame |
 | End to end | ~1.1 s (0.5 s zoom, then the Space change) | ~0.5 s (step 3) |
 
-1. **Next session** (the Mac idle for about an hour: rounds take the screen and play sound):
+1. **Next session** (the Mac idle for about an hour: rounds take the screen; they play no sound):
    - Local files without the pause. The overlay holds 300 ms (`hold` in `FFStartEnter`) because `file://` video gives
      no held frame. A bare video page fits the video to the viewport at both sizes, so give it the early pane size
      with the mirror aspect-fit and no hold. Run it with
@@ -41,13 +46,10 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
    - Held frame sooner. It is drawn at the video's own size (up to 2560 px, JPEG 0.92): 33–46 ms on the bench page,
      65–88 ms and 0.6–1.5 MB on YouTube. Entering, it is shown small; draw it at the size it is shown (≤1280 px,
      0.8) and keep full size for exit, where it starts at the screen's size.
-   - Confirm the final build: stress 100, tabs at the top as well as in the sidebar.
-   - Dia updated itself to 1.62.1 (93741); every 0.5 round ran on 1.62.0 with DiaTweaks 1.2.4 (8952ec7). Re-run the
-     rounds on Dia 1.62.1 with DiaTweaks 1.2.6 (out 2026-12-17, tested by them on 1.62.1), and check Fluid Fullscreen
-     with DiaTweaks' new Keep Full Screen Preview tweak on and off: it also touches fullscreen.
-   - Install the split build (copy `tweak/FluidFullscreen/` to DiaTweaks' local folder, `diatweaks local build`,
-     relaunch Dia): Dia still runs the single-file 0.5, the same code. Check Settings shows the switch available
-     (`.classes`) before the rounds.
+   - Confirm the final build: stress 100 (the 1.62.1 run stopped at 72 when another app came to the front), tabs at
+     the top as well as in the sidebar.
+   - Done 2026-12-17: rounds on Dia 1.62.1 + DiaTweaks 1.2.6 (Keep Full Screen Preview off and on), split build
+     installed.
 2. **Live video through the layout switch.** The held frame is a still: the video stands still while Chromium waits for
    the page's first frame at the new size. Measure where the 70–110 ms goes (renderer layout and raster against the
    GPU process's wait for a frame at the new size) with the probe and a Chromium trace before choosing a fix. The
@@ -66,9 +68,9 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
 5. **Reduce Motion.** Today it gets Dia's stock transition, flashes included. A short crossfade has no motion and no
    flash.
 6. **Release.**
-   - Public repository (`FirasAleem/dia-fluid-fullscreen`, private until approved): `scripts/export-public.sh` copies
-     an allowlist and stops on anything personal. Then GitHub Pages for `docs/`, a release zip, a CI compile check
-     against DiaTweaks' headers, and a demo recording made on a clean test desktop.
+   - Public repository (`FirasAleem/dia-fluid-fullscreen`, public with GitHub Pages since 2026-12-17):
+     `scripts/export-public.sh` copies an allowlist and stops on anything personal. Still to do: a release zip, a CI
+     compile check against DiaTweaks' headers, and a demo recording made on a clean test desktop.
    - DiaTweaks optional tweak (listed under Settings → Local Tweaks → Available, PR to `tweaks/`). Their rules
      (CONTRIBUTING.md): files of about 100 lines (a guideline: 93 of their 197 files are longer, none checks it);
      `.classes` listing the Dia classes it needs, so it turns itself off on a Dia without them; a `.verify`;
