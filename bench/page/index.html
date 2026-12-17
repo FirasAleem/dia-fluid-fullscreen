@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Fluid Fullscreen bench</title>
+<style>
+  html, body { margin: 0; background: #f4f4f2; font: 14px -apple-system, system-ui, sans-serif; color: #222; }
+  main { padding: 48px; }
+  video { display: block; width: var(--w, 800px); max-width: 100%; background: #000; }
+  #box { width: 320px; height: 180px; margin-top: 24px; background: #3a6; display: grid; place-items: center; color: #fff; }
+  #log { margin-top: 16px; font: 12px ui-monospace, monospace; white-space: pre; }
+</style>
+<main>
+  <p>Keys: <b>p</b> play · <b>k</b> pause · <b>f</b> toggle video fullscreen · <b>g</b> toggle element fullscreen · <b>Esc</b> exit</p>
+  <video id="v" controls loop playsinline preload="auto"></video>
+  <div id="box">Non-video element</div>
+  <div id="log"></div>
+</main>
+<script>
+  // ?v=landscape-60&w=800&paused=1
+  const q = new URLSearchParams(location.search);
+  const v = document.getElementById('v');
+  const log = document.getElementById('log');
+  v.src = `../media/out/${q.get('v') || 'landscape-60'}.mp4`;
+  document.documentElement.style.setProperty('--w', (q.get('w') || 800) + 'px');
+  const note = (m) => { log.textContent = `${performance.now().toFixed(1)} ${m}\n` + log.textContent.slice(0, 2000); };
+  const toggle = (el) => document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen();
+  addEventListener('keydown', (e) => {
+    if (e.key === 'p') v.play().catch((err) => { window.lastErr = err.name; });
+    window.lastKey = e.key;
+    if (e.key === 'k') v.pause();
+    if (e.key === 'f') toggle(v);
+    if (e.key === 'g') toggle(document.getElementById('box'));
+  });
+  document.addEventListener('fullscreenchange', () => note(`fullscreenchange ${!!document.fullscreenElement}`));
+  v.addEventListener('waiting', () => note('waiting'));
+  // A fixed title (fscap's input guard looks for "bench "): Dia redraws parts of its UI on every title change, ~20-80 ms
+  // of its main thread each time, which a page that retitles itself 4× a second put into every measured transition.
+  document.title = 'bench page';
+</script>

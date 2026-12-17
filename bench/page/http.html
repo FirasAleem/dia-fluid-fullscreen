@@ -1,0 +1,4 @@
+<!doctype html>
+<!-- Opens the bench page from the local bench server in this same tab (bench/dia-round.sh). macOS `open` drops a
+     file:// link's query, and a file:// page's video counts as cross-origin (canvas reads refused). -->
+<script>location.replace('http://127.0.0.1:8765/page/index.html?v=landscape-60&w=560&r=' + Date.now());  // r: never a cached copy</script>

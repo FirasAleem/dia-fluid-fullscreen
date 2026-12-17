@@ -1,0 +1,10 @@
+build/
+bench/media/out/
+results/movies/
+results/sheets/
+*.trace
+.DS_Store
+results/probe/
+results/stress-end.jpg
+results/recordings/
+dist/

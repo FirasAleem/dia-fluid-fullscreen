@@ -1,0 +1,18 @@
+<!doctype html><body style="margin:0">
+<div id="player" style="position:absolute;left:100px;top:100px;width:640px;height:360px">
+  <video id="v1" style="width:640px;height:360px"></video>
+  <div id="controls" style="position:absolute;left:0;bottom:0;width:640px;height:40px"><button id="fs">fs</button></div>
+</div>
+<video id="ad" style="position:absolute;left:800px;top:500px;width:200px;height:120px"></video>
+<iframe id="embed" style="position:absolute;left:100px;top:600px;width:400px;height:225px;border:0"></iframe>
+<script>
+const js = SCRIPT;
+const run = (px, py) => { const P = [px / innerWidth, py / innerHeight]; return new Function('P0', js)(P); };
+const out = [];
+for (const [name, x, y, want] of [['video body', 300, 200, 'v1'], ['controls over video', 120, 440, 'v1'], ['embed', 300, 700, 'embed'],
+                                   ['ad video', 900, 560, 'ad'], ['empty spot (largest video)', 50, 50, 'v1']]) {
+  const got = run(x, y); out.push((got === want ? 'ok   ' : 'FAIL ') + name + ': ' + got);
+}
+document.title = out.every(l => l.startsWith('ok')) ? 'PASS' : 'FAIL';
+document.body.setAttribute('data-out', out.join('\n'));
+</script>
