@@ -100,7 +100,7 @@ by the window server like any other layer and keeps its capture protection.
 
 | Path | |
 |---|---|
-| `tweak/FluidFullscreen/` | the tweak |
+| `tweak/FluidFullscreen/` | the tweak: `FluidFullscreen.m` (overview, settings, install), one file per stage, `FluidFullscreen.h` |
 | `bench/` | test clips, page, `fscap` capture/analysis, round/stress scripts, `site-data.py` (the comparison page's data) |
 | `docs/` | the comparison page (`index.html`, one file) and `ribbons.svg` |
 | `refapp/` | FluidRef, the AppKit/AVFoundation architecture playground |

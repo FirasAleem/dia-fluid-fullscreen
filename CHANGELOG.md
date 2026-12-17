@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+- The tweak is a folder of files by stage (Panes, State, Overlay, Page, HeldFrame, Enter, Exit, Landing) with one
+  shared header, as DiaTweaks' larger tweaks are; the code is unchanged (same unresolved symbols when built the way
+  Dia builds local tweaks, every line kept).
+- `.classes`: on a Dia without the six Dia classes it needs, DiaTweaks shows the tweak as unavailable instead of
+  loading it.
+- `.verify` for DiaTweaks' test mode: at rest, no overlay on screen, no Dia window left hidden, no page held at a
+  size, no window laid out for fullscreen outside fullscreen.
+- Settings icon tint brown, as the rest of the Window section.
+- Builds as a DiaTweaks optional tweak: `scripts/build-tweaks --check` and `scripts/check-patches` pass (with the
+  tweak added to DiaTweaks' bug form). Not yet run in Dia.
+
 ## 0.5.0 — 2026-12-17
 - Held frame: the page draws its own video into a canvas and the overlay shows that frame exactly over the live video
   while the page switches layout, both ways; the browser refuses this for cross-origin and DRM video, which keep the

@@ -6,8 +6,8 @@ tmp=$(mktemp -d) || exit 1
 trap 'rm -rf "$tmp"' EXIT
 python3 - "$tmp/run.html" <<'PY' || exit 1
 import json, re, sys
-s = open('tweak/FluidFullscreen/FluidFullscreen.m').read()
-i = s.index('static NSString *FFPickJS')
+s = open('tweak/FluidFullscreen/Page.m').read()
+i = s.index('NSString *FFPickJS(')
 body = s[s.index('stringWithFormat:@"const P=', i) + len('stringWithFormat:@'):s.index('", p];', i) + 1]
 js = ''.join(re.findall(r'"((?:[^"\\]|\\.)*)"', body)).replace('%@', 'P0') + "return t?(t.id||t.tagName):null;"
 open(sys.argv[1], 'w').write(open('tests/pick.html').read().replace('SCRIPT', json.dumps(js)))

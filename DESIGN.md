@@ -36,6 +36,14 @@
 | F | Window-frame interpolation | Live and smooth in FluidRef (58 ms stall), but would re-lay-out Dia and resize Chromium every frame under the same commit hold. Not viable in Dia. |
 | G | Retained frame | Implemented without any capture: the mirror of the old pane keeps its last frame on screen. Protected content stays under the window server's rules. |
 
+## Code layout
+
+`tweak/FluidFullscreen/`: `FluidFullscreen.m` (the overview comment, settings, logging, Dia's structure, install,
+`.verify` and the patch), `Panes.m` (page fullscreen inside Dia's own pane), `State.m` (the transition in progress,
+teardown, the queue), `Overlay.m` (the overlay window, its layers, the zoom geometry), `Page.m` (the read-only page
+script, asking ahead), `HeldFrame.m`, `Enter.m`, `Exit.m`, `Landing.m` (AppKit's completion and failure, Chromium's
+commit hold). `FluidFullscreen.h` declares what more than one file uses; everything else stays `static`.
+
 ## Fluid Fullscreen 0.5 (implemented): held frame, final pane size early
 
 0.4 left two visible faults: the page's switch between its inline and fullscreen layouts reached the screen a frame or

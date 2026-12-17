@@ -43,6 +43,9 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
      0.8) and keep full size for exit, where it starts at the screen's size.
    - Confirm the final build: stress 100, tabs at the top as well as in the sidebar, the latest DiaTweaks (Dia 1.62
      fixes, JaceThings/DiaTweaks#758).
+   - Install the split build (copy `tweak/FluidFullscreen/` to DiaTweaks' local folder, `diatweaks local build`,
+     relaunch Dia): Dia still runs the single-file 0.5, the same code. Check Settings shows the switch available
+     (`.classes`) before the rounds.
 2. **Live video through the layout switch.** The held frame is a still: the video stands still while Chromium waits for
    the page's first frame at the new size. Measure where the 70–110 ms goes (renderer layout and raster against the
    GPU process's wait for a frame at the new size) with the probe and a Chromium trace before choosing a fix. The
@@ -62,11 +65,18 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
      an allowlist and stops on anything personal. Then GitHub Pages for `docs/`, a release zip, a CI compile check
      against DiaTweaks' headers, and a demo recording made on a clean test desktop.
    - DiaTweaks optional tweak (listed under Settings → Local Tweaks → Available, PR to `tweaks/`). Their rules
-     (CONTRIBUTING.md): files of about 100 lines (this one is 1,754: split it by stage); `.classes` listing the Dia
-     classes it needs, so it turns itself off on a Dia without them; a `.verify`; `make check` and `make test`;
-     works with tabs in the sidebar and at the top, and with every other tweak on and off; a before/after screen
-     recording as proof; the PR template (What, Why, Proof, Tested on), under 250 words; Conventional Commits; no
-     AI attribution. A maintainer writes the wiki page and records the Settings preview (16:10, 1120×700, 60 fps).
+     (CONTRIBUTING.md): files of about 100 lines (a guideline: 93 of their 197 files are longer, none checks it);
+     `.classes` listing the Dia classes it needs, so it turns itself off on a Dia without them; a `.verify`;
+     `make check` and `make test`; works with tabs in the sidebar and at the top, and with every other tweak on and
+     off; a before/after screen recording as proof; the PR template (What, Why, Proof, Tested on), under 250 words;
+     Conventional Commits; no AI attribution (their PR check rejects `Co-authored-by:` lines naming an AI tool and
+     "generated with/by" lines). A maintainer writes the wiki page and records the Settings preview (16:10,
+     1120×700, 60 fps).
+     Done: split by stage (85–320 lines a file), `.classes`, `.verify`, brown tint. In a clone of DiaTweaks at
+     722a847 with the folder in `tweaks/`: `make`, `scripts/build-tweaks --check` and `scripts/check-patches` pass;
+     the PR must also add "Fluid Fullscreen" under the Window tweaks in `.github/ISSUE_TEMPLATE/bug.yml` and commit
+     the regenerated `tweaks/index.json`. Still to do: `make test` (it relaunches Dia in test mode) and the rest of
+     `make check` (its AppKit tests open windows), both tab layouts, the recordings, the PR.
    - Every Dia release: rerun the 0.5 rounds and update COMPATIBILITY.md.
 
 ## Operational notes
