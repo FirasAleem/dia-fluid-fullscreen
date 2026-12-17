@@ -22,6 +22,9 @@ osascript -e 'tell application id "company.thebrowser.dia" to quit' 2>/dev/null
 for i in $(seq 1 40); do pgrep -x Dia >/dev/null || break; sleep 0.5; done; sleep 1
 "$HOME/Library/Application Support/DiaPatches/bin/diatweaks" $([[ -n ${STOCK:-} ]] && echo off || echo on) fluidFullscreen >/dev/null 2>&1   # the build under test (STOCK=1: Dia's own)
 open -b company.thebrowser.dia; sleep 14
+# Dia reopens a window that quit in macOS fullscreen as fullscreen; a page's fullscreen is then no Space change at all.
+[[ $(osascript -e 'tell application "System Events" to tell process "Dia" to get value of attribute "AXFullScreen" of window 1' 2>/dev/null) == true ]] &&
+  { echo "Dia's window was in macOS fullscreen: taking it out"; osascript -e 'tell application "System Events" to tell process "Dia" to set value of attribute "AXFullScreen" of window 1 to false'; sleep 3; }
 open -a Dia "${PAGE:-file://$PWD/bench/page/http.html}"; sleep 4
 export FSCAP_APP=company.thebrowser.dia FSCAP_TITLE="${TITLE:-bench }"   # input only while the test tab is the focused one
 bench/isolate.sh hide Dia; open -b company.thebrowser.dia; sleep 1

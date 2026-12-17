@@ -80,6 +80,12 @@ silent clips. Same method and gap definition as the 0.5 section below.
 
 | Round | | Grey/black frames | Gap |
 |---|---|---|---|
+| Fluid Fullscreen, bench page (`s21`, 10 runs) | enter | **0** | 67–75 ms |
+| | exit | **0** | 100–125 ms |
+| Fluid Fullscreen, local file (`s21file`, 4 playing) | enter | **0** | 308–317 ms |
+| | exit | **0** | 25–42 ms |
+| Fluid Fullscreen, direct link over http (`s21doc`, 4 playing) | enter | **0** | 75–83 ms |
+| | exit | **0** | 75–92 ms |
 | Fluid Fullscreen, Keep Full Screen Preview on (`s21kfp`, 10 runs) | enter | **0** | 67–75 ms |
 | | exit | **0** | 83–125 ms |
 | Stock Dia 1.62.1, bench page (`stock21`, 10) | enter | 11–14 | 150–183 ms |
@@ -87,11 +93,13 @@ silent clips. Same method and gap definition as the 0.5 section below.
 | Stock Dia 1.62.1, local file (`stock21file`, 3 playing) | enter | 6–9 | 133–150 ms |
 | | exit | 68–70 | 550–567 ms |
 
-Stock Dia 1.62.1 behaves like 1.62.0: the grey and black frames are still there. Stress: 72 enter/exit
+Stock Dia 1.62.1 behaves like 1.62.0: the grey and black frames are still there. The tweak's numbers match 0.5 on
+1.62.0, including the local-file enter pause (308–317 ms, the next fix in PLAN.md). Stress: 72 enter/exit
 transitions through the tweak with no crash, watchdog or leftover window, then input stopped when Google Chrome came
-to the front. The first bench page, local file and direct link rounds ran with Dia's window already in macOS fullscreen
-(Dia reopened it that way after the run before was stopped mid-transition), so a page's fullscreen was no Space change
-and the tweak stepped aside: discarded, rerun pending.
+to the front. A first try of the bench page, local file and direct link rounds ran with Dia's window already in macOS
+fullscreen (Dia reopened it that way after an earlier run was stopped mid-transition), so a page's fullscreen was no
+Space change and the tweak stepped aside. Those were discarded and rerun; `dia-round.sh` now takes the window out of
+macOS fullscreen after relaunching Dia.
 
 ### Fluid Fullscreen 0.5 and stock Dia 1.62 (2026-12-16/17)
 
