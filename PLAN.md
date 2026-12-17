@@ -41,8 +41,10 @@ Dia 1.62.0 (93607) since 2026-12-16 (1.61.0 before) + DiaTweaks 8952ec7; Arc 1.1
    - Held frame sooner. It is drawn at the video's own size (up to 2560 px, JPEG 0.92): 33–46 ms on the bench page,
      65–88 ms and 0.6–1.5 MB on YouTube. Entering, it is shown small; draw it at the size it is shown (≤1280 px,
      0.8) and keep full size for exit, where it starts at the screen's size.
-   - Confirm the final build: stress 100, tabs at the top as well as in the sidebar, the latest DiaTweaks (Dia 1.62
-     fixes, JaceThings/DiaTweaks#758).
+   - Confirm the final build: stress 100, tabs at the top as well as in the sidebar.
+   - Dia updated itself to 1.62.1 (93741); every 0.5 round ran on 1.62.0 with DiaTweaks 1.2.4 (8952ec7). Re-run the
+     rounds on Dia 1.62.1 with DiaTweaks 1.2.6 (out 2026-12-17, tested by them on 1.62.1), and check Fluid Fullscreen
+     with DiaTweaks' new Keep Full Screen Preview tweak on and off: it also touches fullscreen.
    - Install the split build (copy `tweak/FluidFullscreen/` to DiaTweaks' local folder, `diatweaks local build`,
      relaunch Dia): Dia still runs the single-file 0.5, the same code. Check Settings shows the switch available
      (`.classes`) before the rounds.

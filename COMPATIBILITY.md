@@ -2,7 +2,8 @@
 
 | | Status |
 |---|---|
-| Dia 1.62.0 (93607), DiaTweaks 8952ec7 (local tweak ABI 2) | Tested (0.5) |
+| Dia 1.62.0 (93607), DiaTweaks 1.2.4 (8952ec7, local tweak ABI 2) | Tested (0.5) |
+| Dia 1.62.1 (93741), DiaTweaks 1.2.6 | Not tested yet |
 | Dia 1.61.0 (93049) | Tested (0.3–0.4) |
 | Other Dia versions | Runtime-checked: needs `_TtC6Window14PlatformWindow`, `_TtC6Window24PlatformWindowController` (without its own custom fullscreen animation), `WebContentsPaneHostView`, `PaneHostCompositorOverlayView`, `_TtC3ADK18WebContentChromium` with the enter/exit fullscreen request selectors, and `CALayerHost`. Missing → marked unavailable, stock behaviour, reason in Console. |
 | macOS 27.3 (26C62), Apple Silicon | Tested |
